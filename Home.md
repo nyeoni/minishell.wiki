@@ -218,7 +218,7 @@ t_token	get_token(void)
 # 3. Redirection
 
 - `< infile` : 존재하는 infile을 입력
-- `< outfile` : 결과를 outfile로 출력
+- `> outfile` : 결과를 outfile로 출력
 - `<< heredoc` : 입력받은 문자열을 infile로 받고 end_text 또는 EOF로 입력 중단
 - `>> append` : 결과를 outfile에 이어쓰기
 

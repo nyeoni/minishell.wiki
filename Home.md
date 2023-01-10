@@ -253,33 +253,40 @@ void (*signal(int signo, void (*func)(int)))(int);
     - `SIG_DFL` : 디폴트 시그널 사용
     - 사용자 정의 함수
 
-## 4-3. Process와 Signal (`fork()` vs `execve()`)
 
-- `fork()`
-    - **create a child process**
-    - pid가 다른 새로운 프로세스를 위한 메모리를 할당
-    - 호출한 프로세스를 새로운 공간으로 모두 복사하며 부모 프로세스와 자식 프로세스는 각자 진행
-- `execve()`
-    - **execute program**
-    - 현재 실행되고 있는 프로그램이 새로 초기화된 stack, heap, data segments와 함께 새로운 프로그램으로 대체됨
-- `fork`와 `execve`에서 **signal 동작**
-    - `fork`는 부모 프로세스의 signal handler를 복사해서 그대로 사용
-    - `execve`는 signal handler가 default로 reset 됨. 하지만 Ignored 상태였다면 변하지 않음.
-    
-    > A child created via fork(2) inherits a copy of its parent’s signal dispositions. During an execve(2), the dispositions of handled signals are reset to the default; the dispositions of ignored signals are left unchanged.
-    > 
-    
-    > The dispositions of any signals that are being caught are reset to the default (signal(7)).
-    > 
-    
-    > POSIX.1 specifies that the dispositions of any signals that are ignored or set to the default are left unchanged.
-    > 
-    
-    ![signal](https://user-images.githubusercontent.com/33301153/211504008-f3b24826-a43e-477d-bc7a-3613d4217ce6.png)
-  
-    [signal(7) - Linux manual page](https://man7.org/linux/man-pages/man7/signal.7.html)
+## 4-3. Process와 Signal
 
-    [execve(2) - Linux manual page](https://man7.org/linux/man-pages/man2/execve.2.html)
+### 4-3-1. `fork()`
+
+- **create a child process**
+- pid가 다른 새로운 프로세스를 위한 메모리를 할당
+- 호출한 프로세스를 새로운 공간으로 모두 복사하며 부모 프로세스와 자식 프로세스는 각자 진행
+
+### 4-3-2. `execve()`
+
+- **execute program**
+- 현재 실행되고 있는 프로그램이 새로 초기화된 stack, heap, data segments와 함께 새로운 프로그램으로 대체됨
+
+### 4-3-3. `fork`와 `execve`에서 **signal 동작**
+
+- `fork`는 부모 프로세스의 signal handler를 복사해서 그대로 사용
+- `execve`는 signal handler가 default로 reset 됨. 하지만 Ignored 상태였다면 변하지 않음.
+
+> A child created via fork(2) inherits a copy of its parent’s signal dispositions. During an execve(2), the dispositions of handled signals are reset to the default; the dispositions of ignored signals are left unchanged.
+> 
+
+> The dispositions of any signals that are being caught are reset to the default (signal(7)).
+> 
+
+> POSIX.1 specifies that the dispositions of any signals that are ignored or set to the default are left unchanged.
+>
+
+![signal](https://user-images.githubusercontent.com/33301153/211521757-1f4b18d0-1f36-497f-b8b6-b0c459266c8e.png)
+
+    
+[signal(7) - Linux manual page](https://man7.org/linux/man-pages/man7/signal.7.html)
+
+[execve(2) - Linux manual page](https://man7.org/linux/man-pages/man2/execve.2.html)
     
 
 ## 4-4. Bash에서 signal 동작

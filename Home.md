@@ -253,7 +253,7 @@ void (*signal(int signo, void (*func)(int)))(int);
     - `SIG_DFL` : 디폴트 시그널 사용
     - 사용자 정의 함수
 
-## Process와 Signal (`fork()` vs `execve()`)
+## 4-3. Process와 Signal (`fork()` vs `execve()`)
 
 - `fork()`
     - **create a child process**
@@ -282,9 +282,9 @@ void (*signal(int signo, void (*func)(int)))(int);
     [execve(2) - Linux manual page](https://man7.org/linux/man-pages/man2/execve.2.html)
     
 
-## 4-3. Bash에서 signal 동작
+## 4-4. Bash에서 signal 동작
 
-### 4-3-1. 부모 프로세스에서의 Signal
+### 4-4-1. 부모 프로세스에서의 Signal
 
 - `SIGINT` (ctrl+c)
     - 개행(`\n`) 출력 (새 prompt를 아래 줄에 출력하기 위함)
@@ -293,7 +293,7 @@ void (*signal(int signo, void (*func)(int)))(int);
 - `SIGQUIT` (ctrl+\) : do nothing → `SIG_IGN` 사용
 - init_signal.c 참고
 
-### 4-3-2. 자식 프로세스에서의 Signal
+### 4-4-2. 자식 프로세스에서의 Signal
 
 - `SIGINT` (ctrl+c)
     - `execve` 에서 `SIG_DFL` default 동작
